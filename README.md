@@ -1,5 +1,7 @@
 # Gerenciador Financeiro Pessoal
 
+![Tela do Gerenciador Financeiro Pessoal](docs/images/gerenciador-financeiro-pessoal.png)
+
 Sistema web para organizacao financeira pessoal, controle de receitas e despesas, acompanhamento de ativos, cartoes, fluxo de caixa, reserva flex, simulacoes e avaliacao do Termometro Financeiro Pessoal (TFP).
 
 ## Status
