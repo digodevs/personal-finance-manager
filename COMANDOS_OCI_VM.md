@@ -1,45 +1,33 @@
-# Comandos principais para deploy em VM OCI (Ubuntu)
+# Comandos Uteis para VM OCI
 
-# Atualizar sistema e instalar dependências
-sudo apt update; sudo apt upgrade -y
-
-# Instalar Docker
-curl -fsSL https://get.docker.com -o get-docker.sh; sudo sh get-docker.sh
+```bash
+sudo apt update
+sudo apt install -y docker.io docker-compose-plugin git
 sudo usermod -aG docker $USER
+```
 
-# Instalar docker-compose (binário)
-sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose; sudo chmod +x /usr/local/bin/docker-compose
+Subir projeto:
 
-# Clonar o repositório
-git clone https://github.com/diegosales7/gerenciador-financeiro-pessoal.git
-cd "gerenciador-financeiro-pessoal"
-
-# Criar .env a partir do exemplo e editar
+```bash
+git clone https://github.com/digodevs/personal-finance-manager.git
+cd personal-finance-manager
 cp .env.example .env
 nano .env
-
-# Subir containers (build se necessário)
 docker compose up -d --build
+```
 
-# Verificar containers
+Diagnostico:
+
+```bash
 docker compose ps
 docker compose logs -f backend
 docker compose logs -f frontend
 docker compose logs -f postgres
+```
 
-# Reiniciar serviços
-docker compose restart
+Atualizar:
 
-# Atualizar código e rebuild
+```bash
 git pull
 docker compose up -d --build
-
-# Parar e remover containers
-docker compose down
-
-# Backup do banco
-docker compose exec postgres pg_dump -U ${POSTGRES_USER} ${POSTGRES_DB} > backup.sql
-
-# Restaurar backup
-cat backup.sql | docker compose exec -T postgres psql -U ${POSTGRES_USER} -d ${POSTGRES_DB}
-
+```
