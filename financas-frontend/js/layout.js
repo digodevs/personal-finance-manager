@@ -41,4 +41,44 @@
             <a href="index.html" class="logout-link">Sair</a>
         </nav>
     `;
+
+    const menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.className = "mobile-menu-button";
+    menuButton.setAttribute("aria-label", "Abrir menu");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.innerHTML = "<span></span><span></span><span></span>";
+
+    document.body.insertBefore(menuButton, document.body.firstChild);
+
+    function fecharMenu() {
+        document.body.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menu");
+    }
+
+    menuButton.addEventListener("click", function () {
+        const isOpen = document.body.classList.toggle("menu-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    });
+
+    sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", fecharMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            fecharMenu();
+        }
+    });
+
+    document.addEventListener("click", function (event) {
+        const clicouNoMenu = sidebar.contains(event.target);
+        const clicouNoBotao = menuButton.contains(event.target);
+
+        if (document.body.classList.contains("menu-open") && !clicouNoMenu && !clicouNoBotao) {
+            fecharMenu();
+        }
+    });
 })();
