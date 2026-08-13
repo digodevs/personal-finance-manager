@@ -1453,3 +1453,129 @@ button {
     padding: 12px;
   }
 }
+
+/* =========================================================
+   DASHBOARD SIMPLES
+========================================================= */
+
+.dashboard-simple {
+  max-width: 1180px;
+}
+
+.dashboard-simple .dashboard-topbar {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+}
+
+.dashboard-simple .dashboard-topbar h1 {
+  font-size: 32px;
+  letter-spacing: 0;
+}
+
+.dashboard-summary-grid {
+  grid-template-columns: 1.1fr 0.95fr 0.95fr;
+  gap: 14px;
+}
+
+.dashboard-summary-grid .metric-card {
+  min-height: 116px;
+}
+
+.dashboard-focus-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+}
+
+.dashboard-status-panel,
+.dashboard-actions-panel {
+  min-height: 250px;
+}
+
+.dashboard-health {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(160px, 0.45fr) minmax(0, 1fr);
+}
+
+.dashboard-health > div:first-child {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.dashboard-health span,
+.dashboard-health small {
+  color: #64748b;
+  display: block;
+  font-weight: 750;
+}
+
+.dashboard-health strong {
+  color: #0f172a;
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+  margin: 12px 0 8px;
+}
+
+.dashboard-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 0;
+  min-height: 126px;
+}
+
+.dashboard-status-box span {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.dashboard-quick-actions {
+  grid-template-columns: 1fr;
+}
+
+.dashboard-quick-actions a {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dashboard-quick-actions a::after {
+  content: ">";
+  color: #94a3b8;
+  font-weight: 900;
+}
+
+.metric-positive-text {
+  color: #047857 !important;
+}
+
+@media (max-width: 1040px) {
+  .dashboard-summary-grid,
+  .dashboard-focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-status-panel,
+  .dashboard-actions-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-simple .dashboard-topbar {
+    align-items: stretch;
+  }
+
+  .dashboard-health {
+    grid-template-columns: 1fr;
+  }
+}

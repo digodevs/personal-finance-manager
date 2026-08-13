@@ -14,13 +14,13 @@
 
     <aside data-layout-sidebar data-active-page="dashboard"></aside>
 
-    <main class="main-content dashboard-shell">
+    <main class="main-content dashboard-shell dashboard-simple">
 
         <section class="dashboard-topbar">
             <div>
-                <p class="eyebrow">Visao geral</p>
+                <p class="eyebrow">Resumo</p>
                 <h1>Dashboard financeiro</h1>
-                <p class="topbar-copy">Acompanhe liquidez, alocacao, gastos e pontos de atencao do mes.</p>
+                <p class="topbar-copy">Uma leitura simples do seu saldo, gastos e estado financeiro atual.</p>
             </div>
 
             <div class="topbar-actions">
@@ -29,7 +29,13 @@
             </div>
         </section>
 
-        <section class="metrics-grid">
+        <section class="metrics-grid dashboard-summary-grid">
+            <article class="metric-card">
+                <span class="metric-label">Saldo do m&ecirc;s</span>
+                <strong class="metric-value" id="resultadoMes">R$ 0,00</strong>
+                <small>Receitas menos despesas</small>
+            </article>
+
             <article class="metric-card metric-positive">
                 <span class="metric-label">Receitas</span>
                 <strong class="metric-value" id="totalReceitas">R$ 0,00</strong>
@@ -39,131 +45,46 @@
             <article class="metric-card metric-negative">
                 <span class="metric-label">Despesas</span>
                 <strong class="metric-value" id="totalDespesas">R$ 0,00</strong>
-                <small>Saidas registradas</small>
-            </article>
-
-            <article class="metric-card">
-                <span class="metric-label">Resultado</span>
-                <strong class="metric-value" id="resultadoMes">R$ 0,00</strong>
-                <small>Receitas menos despesas</small>
-            </article>
-
-            <article class="metric-card">
-                <span class="metric-label">TFP</span>
-                <strong class="metric-value" id="ultimoTfp">--</strong>
-                <small id="ultimoTfpLabel">Ainda nao calculado</small>
+                <small>Sa&iacute;das registradas</small>
             </article>
         </section>
 
-        <section class="dashboard-grid">
-            <article class="panel panel-large">
+        <section class="dashboard-focus-grid">
+            <article class="panel dashboard-status-panel">
                 <div class="panel-header">
                     <div>
-                        <p class="eyebrow">Plano de alocacao</p>
+                        <p class="eyebrow">Estado atual</p>
                         <h2 id="gatilhoNome">Normal</h2>
                     </div>
                     <span class="status-pill" id="gatilhoCondicao">Gastos &lt; R$ 2.250</span>
                 </div>
 
-                <div class="allocation-list">
-                    <div class="allocation-row">
-                        <div>
-                            <strong>Investimentos</strong>
-                            <span>Construcao patrimonial</span>
-                        </div>
-                        <div class="allocation-meter">
-                            <span id="barInvestimento"></span>
-                        </div>
-                        <b id="percentualInvestimento">30%</b>
+                <div class="dashboard-health">
+                    <div>
+                        <span>TFP</span>
+                        <strong id="ultimoTfp">--</strong>
+                        <small id="ultimoTfpLabel">Ainda n&atilde;o calculado</small>
                     </div>
 
-                    <div class="allocation-row">
-                        <div>
-                            <strong>Reserva Flex</strong>
-                            <span>Protecao de liquidez</span>
-                        </div>
-                        <div class="allocation-meter">
-                            <span id="barReserva"></span>
-                        </div>
-                        <b id="percentualReserva">10%</b>
-                    </div>
-
-                    <div class="allocation-row">
-                        <div>
-                            <strong>Vida</strong>
-                            <span>Rotina e gastos essenciais</span>
-                        </div>
-                        <div class="allocation-meter">
-                            <span id="barVida"></span>
-                        </div>
-                        <b id="percentualVida">60%</b>
+                    <div id="resumoAtual" class="status-box emergency-inactive">
+                        Carregando resumo...
                     </div>
                 </div>
             </article>
 
-            <article class="panel">
+            <article class="panel dashboard-actions-panel">
                 <div class="panel-header">
                     <div>
-                        <p class="eyebrow">Status</p>
-                        <h2>Emerg&ecirc;ncia</h2>
+                        <p class="eyebrow">Acesso r&aacute;pido</p>
+                        <h2>Continuar</h2>
                     </div>
                 </div>
 
-                <div id="resumoAtual" class="status-box emergency-inactive">
-                    Carregando resumo...
-                </div>
-            </article>
-        </section>
-
-        <section class="dashboard-grid secondary-grid">
-            <article class="panel">
-                <div class="panel-header">
-                    <div>
-                        <p class="eyebrow">Acoes rapidas</p>
-                        <h2>Fluxo de trabalho</h2>
-                    </div>
-                </div>
-
-                <div class="quick-actions">
-                    <a href="transacoes.html">Ver transacoes</a>
+                <div class="quick-actions dashboard-quick-actions">
+                    <a href="transacoes.html">Transa&ccedil;&otilde;es</a>
                     <a href="fluxo-caixa.html">Fluxo de caixa</a>
-                    <a href="ativos.html">Carteira de ativos</a>
                     <a href="termometro.html">Calcular TFP</a>
-                    <a href="emergencia.html">Plano de emergencia</a>
-                    <a href="simulacao.html">Simular renda</a>
-                </div>
-            </article>
-
-            <article class="panel panel-large">
-                <div class="panel-header">
-                    <div>
-                        <p class="eyebrow">Prioridades</p>
-                        <h2>Proximos passos</h2>
-                    </div>
-                </div>
-
-                <div class="task-list">
-                    <div class="task-item">
-                        <span></span>
-                        <div>
-                            <strong>Registrar movimentacoes recentes</strong>
-                            <small>Mantenha receitas e despesas atualizadas para o TFP refletir a realidade.</small>
-                        </div>
-                    </div>
-                    <div class="task-item">
-                        <span></span>
-                        <div>
-                            <strong>Revisar reserva e investimentos</strong>
-                            <small>Compare a alocacao recomendada com o que foi realmente separado.</small>
-                        </div>
-                    </div>
-                    <div class="task-item">
-                        <span></span>
-                        <div>
-                            <strong>Tratar alertas antes de parcelar</strong>
-                            <small>Use o modo emergencia antes de assumir novos compromissos.</small>
-                        </div>
-                    </div>
+                    <a href="ativos.html">Ativos</a>
                 </div>
             </article>
         </section>
@@ -175,59 +96,7 @@
 <script src="./js/layout.js"></script>
 <script src="./js/constitucional.js"></script>
 <script src="./js/sessao.js"></script>
-
-<script>
-    function carregarDashboard() {
-      const gatilho = obterGatilhoAtivo();
-      const emergencia = obterEstadoEmergencia();
-      const ultimoTFP = lerStorage("ultimoTFP", null);
-      const totalDespesas = calcularTotalDespesas();
-      const totalReceitas = calcularTotalReceitas();
-      const resultado = totalReceitas - totalDespesas;
-
-      document.getElementById("gatilhoNome").textContent = gatilho.nome;
-      document.getElementById("gatilhoCondicao").textContent = gatilho.condicao;
-      document.getElementById("percentualInvestimento").textContent = gatilho.investimento + "%";
-      document.getElementById("percentualReserva").textContent = gatilho.reservaFlex + "%";
-      document.getElementById("percentualVida").textContent = gatilho.vida + "%";
-      document.getElementById("barInvestimento").style.width = gatilho.investimento + "%";
-      document.getElementById("barReserva").style.width = gatilho.reservaFlex + "%";
-      document.getElementById("barVida").style.width = gatilho.vida + "%";
-
-      document.getElementById("totalReceitas").textContent = moeda(totalReceitas);
-      document.getElementById("totalDespesas").textContent = moeda(totalDespesas);
-      document.getElementById("resultadoMes").textContent = moeda(resultado);
-      document.getElementById("resultadoMes").classList.toggle("negative-value", resultado < 0);
-
-      if (ultimoTFP) {
-        document.getElementById("ultimoTfp").textContent = percentual(ultimoTFP.tfp);
-        document.getElementById("ultimoTfpLabel").textContent = ultimoTFP.classificacao || "Classificacao indisponivel";
-      }
-
-      const resumo = document.getElementById("resumoAtual");
-
-      if (emergencia.ativo) {
-        resumo.className = "status-box emergency-active";
-        resumo.innerHTML = `
-          <strong>Estado de emergencia ativo</strong><br>
-          Origem: ${emergencia.origem}<br>
-          Motivo: ${emergencia.motivo}<br>
-          TFP: ${emergencia.tfp ? percentual(emergencia.tfp) : "Nao informado"}<br>
-          Deficit/Superavit: ${emergencia.deficit ? percentual(emergencia.deficit) : "Nao informado"}
-        `;
-      } else {
-        resumo.className = "status-box emergency-inactive";
-        resumo.innerHTML = `
-          <strong>Emergencia inativa</strong><br>
-          Estado financeiro atual: ${gatilho.nome}<br>
-          Despesas registradas: ${moeda(totalDespesas)}<br>
-          Ultimo TFP: ${ultimoTFP ? percentual(ultimoTFP.tfp) + " - " + ultimoTFP.classificacao : "Ainda nao calculado"}
-        `;
-      }
-    }
-
-    carregarDashboard();
-</script>
+<script src="./js/pages/dashboard.js"></script>
 
 </body>
 </html>
