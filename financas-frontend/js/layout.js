@@ -1,4 +1,36 @@
 (function () {
+    function renderStatCards() {
+        document.querySelectorAll("[data-stat-card]").forEach(function (card) {
+            const label = card.dataset.label || "";
+            const value = card.dataset.value || "";
+            const valueId = card.dataset.valueId || "";
+            const helper = card.dataset.helper || "";
+            const labelElement = document.createElement("div");
+            const valueElement = document.createElement("div");
+
+            labelElement.className = "stat-label";
+            labelElement.textContent = label;
+            valueElement.className = "stat-value";
+            valueElement.textContent = value;
+
+            if (valueId) {
+                valueElement.id = valueId;
+            }
+
+            card.className = "stat-card";
+            card.innerHTML = "";
+            card.appendChild(labelElement);
+            card.appendChild(valueElement);
+
+            if (helper) {
+                const helperElement = document.createElement("div");
+                helperElement.className = "stat-helper";
+                helperElement.textContent = helper;
+                card.appendChild(helperElement);
+            }
+        });
+    }
+
     function renderPageHeader() {
         document.querySelectorAll("[data-page-header]").forEach(function (header) {
             const title = header.dataset.title || "";
@@ -39,6 +71,7 @@
     const sidebar = document.querySelector("[data-layout-sidebar]");
 
     renderPageHeader();
+    renderStatCards();
 
     if (!sidebar) {
         return;
