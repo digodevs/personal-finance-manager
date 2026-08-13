@@ -1,4 +1,23 @@
 (function () {
+    function renderPageHeader() {
+        document.querySelectorAll("[data-page-header]").forEach(function (header) {
+            const title = header.dataset.title || "";
+            const description = header.dataset.description || "";
+            const heading = document.createElement("h1");
+
+            heading.textContent = title;
+            header.className = "page-header";
+            header.innerHTML = "";
+            header.appendChild(heading);
+
+            if (description) {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = description;
+                header.appendChild(paragraph);
+            }
+        });
+    }
+
     const menuItems = [
         { key: "dashboard", label: "Dashboard", href: "dashboard.html" },
         { key: "perfil", label: "Perfil", href: "perfil.html" },
@@ -18,6 +37,8 @@
     ];
 
     const sidebar = document.querySelector("[data-layout-sidebar]");
+
+    renderPageHeader();
 
     if (!sidebar) {
         return;
