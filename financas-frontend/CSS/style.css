@@ -809,6 +809,67 @@ td {
 }
 
 /* =========================================================
+   REFINAMENTO AUTENTICACAO
+========================================================= */
+
+.auth-page {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 58, 138, 0.86)),
+    url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1500&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+.auth-card {
+  border-radius: 18px;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.28);
+}
+
+.auth-header {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  padding: 38px 34px 34px;
+}
+
+.auth-header h1 {
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.auth-header p {
+  color: #dbeafe;
+  line-height: 1.5;
+}
+
+.auth-info-link {
+  border-top-color: rgba(219, 234, 254, 0.24);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.info-link {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  color: #e0ecff !important;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 16px;
+}
+
+.info-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: none;
+}
+
+.auth-body {
+  background: #f8fafc;
+}
+
+.auth-body .card {
+  background: #ffffff;
+}
+
+/* =========================================================
    RESPONSIVO
 ========================================================= */
 
