@@ -1,4 +1,51 @@
 (function () {
+    function escapeHtml(value) {
+        return String(value || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function renderEmptyStateContent(element, title, description, actionLabel, actionHref) {
+        const action = actionLabel && actionHref
+            ? `<a class="btn btn-outline" href="${escapeHtml(actionHref)}">${escapeHtml(actionLabel)}</a>`
+            : "";
+
+        element.className = "empty-state";
+        element.innerHTML = `
+            <strong>${escapeHtml(title)}</strong>
+            ${description ? `<span>${escapeHtml(description)}</span>` : ""}
+            ${action}
+        `;
+    }
+
+    function renderEmptyStates() {
+        document.querySelectorAll("[data-empty-state]").forEach(function (element) {
+            renderEmptyStateContent(
+                element,
+                element.dataset.title || "Nenhum registro encontrado",
+                element.dataset.description || "",
+                element.dataset.actionLabel || "",
+                element.dataset.actionHref || ""
+            );
+        });
+    }
+
+    window.renderEmptyTableRow = function (colspan, title, description) {
+        return `
+            <tr class="empty-table-row">
+                <td colspan="${Number(colspan) || 1}">
+                    <div class="empty-state empty-state-table">
+                        <strong>${escapeHtml(title || "Nenhum registro encontrado")}</strong>
+                        ${description ? `<span>${escapeHtml(description)}</span>` : ""}
+                    </div>
+                </td>
+            </tr>
+        `;
+    };
+
     function renderStatCards() {
         document.querySelectorAll("[data-stat-card]").forEach(function (card) {
             const label = card.dataset.label || "";
@@ -72,6 +119,7 @@
 
     renderPageHeader();
     renderStatCards();
+    renderEmptyStates();
 
     if (!sidebar) {
         return;

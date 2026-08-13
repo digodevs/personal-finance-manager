@@ -155,11 +155,11 @@
       lista.innerHTML = "";
 
       if (despesas.length === 0) {
-        lista.innerHTML = `
-          <tr>
-            <td colspan="6">Nenhuma despesa registrada para este usuário.</td>
-          </tr>
-        `;
+        lista.innerHTML = renderEmptyTableRow(
+          6,
+          "Nenhuma despesa registrada",
+          "Registre suas despesas para acompanhar gatilhos e limites."
+        );
         return;
       }
 

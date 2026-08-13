@@ -110,11 +110,11 @@
       lista.innerHTML = "";
 
       if (dados.length === 0) {
-        lista.innerHTML = `
-          <tr>
-            <td colspan="5">Nenhuma receita ou despesa registrada ainda.</td>
-          </tr>
-        `;
+        lista.innerHTML = renderEmptyTableRow(
+          5,
+          "Nenhum movimento registrado",
+          "Registre receitas ou despesas para montar o fluxo mensal."
+        );
         return;
       }
 

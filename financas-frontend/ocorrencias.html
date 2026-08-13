@@ -105,6 +105,15 @@
     function renderizar() {
       lista.innerHTML = "";
 
+      if (ocorrencias.length === 0) {
+        lista.innerHTML = renderEmptyTableRow(
+          6,
+          "Nenhuma ocorrencia registrada",
+          "Registre desvios ou alertas quando houver algo a corrigir."
+        );
+        return;
+      }
+
       ocorrencias.forEach(function(ocorrencia, index) {
         const tr = document.createElement("tr");
 

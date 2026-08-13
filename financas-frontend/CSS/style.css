@@ -1558,6 +1558,48 @@ button {
   color: #047857 !important;
 }
 
+/* =========================================================
+   ESTADOS VAZIOS
+========================================================= */
+
+.empty-state {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-height: 132px;
+  padding: 22px;
+  text-align: center;
+}
+
+.empty-state strong {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.empty-state span {
+  color: #64748b;
+  line-height: 1.5;
+  max-width: 460px;
+}
+
+.empty-state .btn {
+  margin-top: 4px;
+}
+
+.empty-table-row td {
+  padding: 18px;
+}
+
+.empty-state-table {
+  min-height: 104px;
+}
+
 @media (max-width: 1040px) {
   .dashboard-summary-grid,
   .dashboard-focus-grid {

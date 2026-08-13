@@ -205,11 +205,11 @@
       lista.innerHTML = "";
 
       if (transacoes.length === 0) {
-        lista.innerHTML = `
-          <tr>
-            <td colspan="5">Nenhuma transação encontrada.</td>
-          </tr>
-        `;
+        lista.innerHTML = renderEmptyTableRow(
+          5,
+          "Nenhuma transacao encontrada",
+          "Ajuste os filtros ou registre receitas e despesas."
+        );
 
         atualizarResumoTransacoes(transacoes);
         return;

@@ -165,7 +165,11 @@
       lista.innerHTML = "";
 
       if (ativos.length === 0) {
-        lista.innerHTML = `<tr><td colspan="6">Nenhum ativo cadastrado ainda.</td></tr>`;
+        lista.innerHTML = renderEmptyTableRow(
+          6,
+          "Nenhum ativo cadastrado",
+          "Cadastre o primeiro ativo para acompanhar a carteira."
+        );
         atualizarResumoAtivos();
         return;
       }

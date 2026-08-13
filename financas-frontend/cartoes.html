@@ -276,7 +276,11 @@
       lista.innerHTML = "";
 
       if (cartoes.length === 0) {
-        lista.innerHTML = `<tr><td colspan="5">Nenhum cartão cadastrado.</td></tr>`;
+        lista.innerHTML = renderEmptyTableRow(
+          5,
+          "Nenhum cartao cadastrado",
+          "Cadastre um cartao para registrar compras e acompanhar faturas."
+        );
       }
 
       cartoes.forEach(function(cartao) {
@@ -447,7 +451,11 @@
       lista.innerHTML = "";
 
       if (compras.length === 0) {
-        lista.innerHTML = `<tr><td colspan="7">Nenhuma compra registrada.</td></tr>`;
+        lista.innerHTML = renderEmptyTableRow(
+          7,
+          "Nenhuma compra registrada",
+          "Registre compras para projetar faturas futuras."
+        );
       }
 
       compras.forEach(function(compra) {
@@ -505,7 +513,11 @@
       lista.innerHTML = "";
 
       if (faturas.length === 0) {
-        lista.innerHTML = `<tr><td colspan="3">Nenhuma fatura prevista.</td></tr>`;
+        lista.innerHTML = renderEmptyTableRow(
+          3,
+          "Nenhuma fatura prevista",
+          "As faturas aparecem quando houver compras parceladas ou futuras."
+        );
         return;
       }
 

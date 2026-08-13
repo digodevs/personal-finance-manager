@@ -184,11 +184,11 @@
       lista.innerHTML = "";
 
       if (receitas.length === 0) {
-        lista.innerHTML = `
-          <tr>
-            <td colspan="8">Nenhuma receita registrada ainda.</td>
-          </tr>
-        `;
+        lista.innerHTML = renderEmptyTableRow(
+          8,
+          "Nenhuma receita registrada",
+          "Cadastre sua primeira receita para calcular a divisao automaticamente."
+        );
         atualizarResumoReceitas();
         return;
       }
